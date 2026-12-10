@@ -3,6 +3,15 @@ name: after-ocr
 description: 对公式密集型 OCR Markdown 文献进行通篇审校、直接修复和验证。用于数学、物理、计算机、工程及相关学术扫描件的 OCR 结果，重点处理公式符号与二维结构误识、LaTeX/Markdown 数学边界、环境配对、定理与标题结构、正文 OCR 错字、页眉页脚和图表残留；适用于给定 Markdown 单文件、同书多个 OCR 版本，或同时提供原始 PDF/扫描件的审校任务。
 ---
 
+
+## Skill Version Check
+
+Before using this Skill for a research task, resolve this SKILL.md to its actual source file (follow installation symlinks). The shared checker is `../../scripts/check_skill_version.py` relative to this file's directory. Run it with Python 3.10+ and Git; use one absolute task-record directory outside the installed repository for the entire research task:
+
+    python "<absolute checker path>" --skill "<absolute SKILL.md path>" --task-dir "<absolute task record directory>"
+
+If `pinned=true`, use that version and keep it unchanged; repeat this check when reloading the Skill. For `update_available`, `different_version`, `local_ahead`, `stale`, or `locally_modified`, briefly show the upstream status and available change summary, then ask whether to keep the current version or update. Never overwrite local modifications or automatically update. After the user chooses the version, rerun with `--pin` and the same task directory. An approved update must be checked again from the updated checkout before pinning. For `unknown`, report the reason; if a local Git snapshot is available and the user chooses to proceed, pin it without claiming it is current. If the checker or Git checkout is unavailable, report that version verification is unavailable. On `task_version_changed`, stop using the changed Skill for the current task. Never delete or replace an existing task record to bypass this check.
+
 # After OCR
 
 ## 核心原则

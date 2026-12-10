@@ -1,0 +1,25 @@
+{
+  "repository": "VeryMath/AI4Math-Paper-Reading",
+  "ref": "main",
+  "skills": {
+    "SKILL.md": ".",
+    "skills/after-ocr/SKILL.md": "skills/after-ocr",
+    "skills/graph-theory-paper-reading/SKILL.md": "skills/graph-theory-paper-reading",
+    "skills/math-paper-reading/SKILL.md": "skills/math-paper-reading",
+    "skills/paper-to-skill/SKILL.md": "skills/paper-to-skill",
+    "skills/paper-to-skill/skills/cross-paper-skill-synthesizer/SKILL.md": "skills/paper-to-skill",
+    "skills/paper-to-skill/skills/innovation-paper-finder/SKILL.md": "skills/paper-to-skill",
+    "skills/paper-to-skill/skills/paper-pdf-downloader/SKILL.md": "skills/paper-to-skill",
+    "skills/paper-to-skill/skills/paper-to-skill-extractor/SKILL.md": "skills/paper-to-skill",
+    "skills/paper-to-skill/skills/paper-to-skill-workflow/SKILL.md": "skills/paper-to-skill",
+    "skills/paper-to-skill/skills/paper-triage-ranker/SKILL.md": "skills/paper-to-skill",
+    "skills/paper-to-skill/skills/pdf-to-markdown-converter/SKILL.md": "skills/paper-to-skill",
+    "skills/paper-to-skill/skills/related-paper-retriever/SKILL.md": "skills/paper-to-skill",
+    "skills/paper-to-skill/skills/seed-paper-profiler/SKILL.md": "skills/paper-to-skill"
+  },
+  "dependencies": {},
+  "readmes": [
+    "README.md",
+    "README.zh-CN.md"
+  ]
+}
