@@ -7,7 +7,7 @@
 [English](README.md) · [贡献者](CONTRIBUTORS.md) · [技能包](#技能包) · [安装](#安装) · [快速开始](#快速开始) · [安全边界](#安全边界)
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
-![skills](https://img.shields.io/badge/skills-4-2ea44f)
+![skills](https://img.shields.io/badge/skills-5-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -19,6 +19,7 @@
 
 ## 更新记录
 
+- **2026-12-21** — 新增定理检索和[方法迁移](skills/paper-to-skill/method-transfer.md)示例。
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 
 ## 这个仓库是什么
@@ -31,6 +32,7 @@
 
 | 包 | 适用任务 | 入口 |
 | --- | --- | --- |
+| [theorem-retrieval](skills/theorem-retrieval/) | 定位定理原文并核查适用条件 | [条件距离](skills/theorem-retrieval/README.zh-CN.md) |
 | [`paper-to-skill`](skills/paper-to-skill/) | 运行完整 paper-to-skill 工作流：PDF 预处理、论文筛选、证明模式抽取和跨论文综合。 | [`README`](skills/paper-to-skill/README.md) · [`SKILL`](skills/paper-to-skill/SKILL.md) |
 | [`math-paper-reading`](skills/math-paper-reading/) | 深度阅读论文、提取定理依赖、生成证明路径、维护本地文献笔记。 | [`README`](skills/math-paper-reading/README.md) · [`SKILL`](skills/math-paper-reading/SKILL.md) · [`router`](skills/math-paper-reading/agent_router.md) |
 | [`after-ocr`](skills/after-ocr/) | 通篇审校并修复公式密集型 OCR Markdown，保留覆盖记录和多轮日志。 | [`README`](skills/after-ocr/README.md) · [`SKILL`](skills/after-ocr/SKILL.md) |
@@ -46,6 +48,7 @@
 仓库：https://github.com/VeryMath/AI4Math-Paper-Reading.git
 分支：main
 Skill 路径：
+- skills/theorem-retrieval
 - skills/paper-to-skill
 - skills/math-paper-reading
 - skills/after-ocr
@@ -66,6 +69,7 @@ Codex 风格本地 discovery 的手工 fallback：
 git clone https://github.com/VeryMath/AI4Math-Paper-Reading.git
 cd AI4Math-Paper-Reading
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/theorem-retrieval" ~/.codex/skills/theorem-retrieval
 ln -s "$PWD/skills/paper-to-skill" ~/.codex/skills/paper-to-skill
 ln -s "$PWD/skills/math-paper-reading" ~/.codex/skills/math-paper-reading
 ln -s "$PWD/skills/after-ocr" ~/.codex/skills/after-ocr
@@ -104,17 +108,7 @@ skills/graph-theory-paper-reading/SKILL.md
 
 ## 仓库结构
 
-```text
-AI4Math-Paper-Reading/
-├── README.md
-├── README.zh-CN.md
-├── SKILL.md
-└── skills/
-    ├── paper-to-skill/
-    ├── math-paper-reading/
-    ├── after-ocr/
-    └── graph-theory-paper-reading/
-```
+[仓库入口](SKILL.md)按任务选择[技能包](skills/)。链接入口时保留完整仓库，在[版本清单](scripts/skill-version.json)中查看源文件和共享依赖。
 
 包内 examples 只作为公开示例。由私有论文生成的报告、JSON、笔记和数据库不要提交，除非已经明确脱敏并适合公开发布。
 

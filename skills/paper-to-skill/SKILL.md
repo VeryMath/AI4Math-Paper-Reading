@@ -1,6 +1,6 @@
 ---
 name: paper-to-skill
-description: Use when extracting reusable AI4Math research skills from papers, especially PDF-to-SkillCard workflows, paper triage, PDF preparation, proof-pattern extraction, and cross-paper SkillCard synthesis for a coding-agent-neutral paper-to-skill workflow.
+description: Extract reusable proof patterns from papers, prepare PDFs, synthesize SkillCards and test whether a method transfers to a new problem under changed assumptions.
 ---
 
 
@@ -17,6 +17,8 @@ If `pinned=true`, use that version and keep it unchanged; repeat this check when
 This repository is a Skill-first paper-to-skill workflow package for AI4Math auto research. Codex is the reference operator, but the shared Skill layer is intended for any capable coding agent.
 
 ## Entry Point
+
+For mathematical-method-transfer use [the transfer worksheet](method-transfer.md) with the source card and target problem. Keep unproved conditions visible.
 
 Start user-facing paper-to-skill work from:
 
