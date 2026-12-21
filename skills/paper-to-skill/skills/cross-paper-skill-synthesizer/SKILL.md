@@ -20,17 +20,20 @@ Use this skill after multiple papers have been processed by `paper-to-skill-extr
 
 ## Inputs
 
-Accept any mix of:
+Use the extraction directory supplied for each paper. A project normally uses
+`outputs/<research_project_id>/papers/<paper_id>/`. Resolve the following
+paths relative to that directory, including when an existing project uses
+`extractions/<paper_id>/`. Keep each paper ID with its own evidence.
 
-- `extractions/<paper_id>/skill_candidates.json`
-- `extractions/<paper_id>/skill_cards/*.yaml`
+- `paper.md` for checking cited lines.
+- `skill_candidates.json` and the selected `skill_cards/*.yaml`.
 - Paper metadata files.
 - User notes about which skills should be merged or rejected.
 - Optional `human_feedback_state.json` from the research project.
 
 ## Workflow
 
-1. Load all SkillCandidates and SkillCards.
+1. Load the selected cards and their candidates. Check each cited span against the corresponding paper. Stop and identify missing or ambiguous paths before merging.
 2. If `human_feedback_state.json` exists, read `focus_updates`, `negative_preferences`, `skill_decisions`, and `next_step_directives` before clustering.
 3. Preserve source evidence from every paper. Do not drop line references.
 4. Cluster candidates by proof pattern, intent, assumptions, inputs, outputs, and core steps.
