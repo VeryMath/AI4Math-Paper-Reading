@@ -2,6 +2,8 @@
 
 [English](README.md) | 简体中文
 
+将论文方法用于新问题时，按[方法迁移示例](method-transfer.md)核查假设和常数。
+
 `paper-to-skill` 帮助 coding agent 把论文转换成 reusable SkillCards、proof-pattern candidates、method maps 和 review reports。
 
 它不是论文摘要器：核心目标是保留 source material，抽取可迁移推理模式，并让 source references 可 review。

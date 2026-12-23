@@ -2,6 +2,8 @@
 
 Chinese guide: [README.zh-CN.md](README.zh-CN.md)
 
+For a new target problem, use [method transfer](method-transfer.md) to audit assumptions and constants.
+
 `paper-to-skill` helps a coding agent turn papers into reusable SkillCards, proof-pattern candidates, method maps, and review reports.
 
 It is not a paper summarizer: the goal is to preserve source material, extract reusable reasoning patterns, and keep source references reviewable.

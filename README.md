@@ -8,7 +8,7 @@ dependencies, and turning papers into reusable AI4Math skills.
 [中文说明](README.zh-CN.md) · [Contributors](CONTRIBUTORS.md) · [Skill packages](#skill-packages) · [Installation](#installation) · [Quick start](#quick-start) · [Security model](#security-and-scope)
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
-![skills](https://img.shields.io/badge/skills-4-2ea44f)
+![skills](https://img.shields.io/badge/skills-5-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -19,6 +19,7 @@ dependencies, and turning papers into reusable AI4Math skills.
 </p>
 
 ## Changelog
+- **2026-12-21** — Add source-based theorem retrieval and [method transfer](skills/paper-to-skill/method-transfer.md).
 
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 
@@ -35,6 +36,7 @@ task.
 
 | Package | Use it for | Start here |
 | --- | --- | --- |
+| [theorem-retrieval](skills/theorem-retrieval/) | Locate the original statement and check assumptions | [Conditional distance](skills/theorem-retrieval/README.md) |
 | [`paper-to-skill`](skills/paper-to-skill/) | Run the full paper-to-skill workflow: PDF preparation, paper triage, proof-pattern extraction, and cross-paper synthesis. | [`README`](skills/paper-to-skill/README.md) · [`SKILL`](skills/paper-to-skill/SKILL.md) |
 | [`math-paper-reading`](skills/math-paper-reading/) | Read papers deeply, extract theorem dependencies, build proof pathways, and manage local reference notes. | [`README`](skills/math-paper-reading/README.md) · [`SKILL`](skills/math-paper-reading/SKILL.md) · [`router`](skills/math-paper-reading/agent_router.md) |
 | [`after-ocr`](skills/after-ocr/) | Audit and repair formula-heavy OCR Markdown with continuous coverage, evidence logs, and multi-pass reconciliation. | [`README`](skills/after-ocr/README.md) · [`SKILL`](skills/after-ocr/SKILL.md) |
@@ -50,6 +52,7 @@ Please install these AI4Math Skills for me.
 Repository: https://github.com/VeryMath/AI4Math-Paper-Reading.git
 Branch: main
 Skill paths:
+- skills/theorem-retrieval
 - skills/paper-to-skill
 - skills/math-paper-reading
 - skills/after-ocr
@@ -70,6 +73,7 @@ Manual fallback for Codex-style local discovery:
 git clone https://github.com/VeryMath/AI4Math-Paper-Reading.git
 cd AI4Math-Paper-Reading
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/theorem-retrieval" ~/.codex/skills/theorem-retrieval
 ln -s "$PWD/skills/paper-to-skill" ~/.codex/skills/paper-to-skill
 ln -s "$PWD/skills/math-paper-reading" ~/.codex/skills/math-paper-reading
 ln -s "$PWD/skills/after-ocr" ~/.codex/skills/after-ocr
@@ -108,17 +112,7 @@ skills/graph-theory-paper-reading/SKILL.md
 
 ## Repository Layout
 
-```text
-AI4Math-Paper-Reading/
-├── README.md
-├── README.zh-CN.md
-├── SKILL.md
-└── skills/
-    ├── paper-to-skill/
-    ├── math-paper-reading/
-    ├── after-ocr/
-    └── graph-theory-paper-reading/
-```
+The [router](SKILL.md) selects a package under [skills](skills/). Keep the full checkout when linking an entrypoint. The [version manifest](scripts/skill-version.json) lists source paths and shared dependencies.
 
 Package-local examples are illustrative fixtures. Derived outputs from private
 papers should stay outside git unless they are intentionally sanitized examples.

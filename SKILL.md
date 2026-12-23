@@ -19,6 +19,9 @@ workflows.
 
 ## Packages
 
+- [theorem-retrieval](skills/theorem-retrieval/SKILL.md) for source-backed theorem lookup and applicability.
+- For method transfer to a new target use [paper-to-skill](skills/paper-to-skill/method-transfer.md).
+
 - `skills/paper-to-skill/`: run the full paper-to-skill workflow, including
   PDF preparation, triage, extraction, and synthesis. Read `SKILL.md` and
   `README.md` before use.

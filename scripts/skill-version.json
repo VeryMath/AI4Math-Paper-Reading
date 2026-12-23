@@ -3,6 +3,7 @@
   "ref": "main",
   "skills": {
     "SKILL.md": ".",
+    "skills/theorem-retrieval/SKILL.md": "skills/theorem-retrieval",
     "skills/after-ocr/SKILL.md": "skills/after-ocr",
     "skills/graph-theory-paper-reading/SKILL.md": "skills/graph-theory-paper-reading",
     "skills/math-paper-reading/SKILL.md": "skills/math-paper-reading",
@@ -17,7 +18,9 @@
     "skills/paper-to-skill/skills/related-paper-retriever/SKILL.md": "skills/paper-to-skill",
     "skills/paper-to-skill/skills/seed-paper-profiler/SKILL.md": "skills/paper-to-skill"
   },
-  "dependencies": {},
+  "dependencies": {
+    "skills/theorem-retrieval": ["skills/math-paper-reading/examples"]
+  },
   "readmes": [
     "README.md",
     "README.zh-CN.md"
