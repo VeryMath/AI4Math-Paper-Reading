@@ -57,7 +57,7 @@ paper.md
 5. If `human_feedback_state.json` exists, pass it through to the extraction step.
 6. Use `paper-to-skill-extractor` to produce `skill_candidates.json`, `skill_cards/*.yaml`, and `report.md`.
 7. In the final response, report source checking, independent mathematics, reuse, and promotion separately. Missing verification fields in an older card mean unchecked; a high extraction score does not imply readiness.
-8. If the user asks to synthesize across papers, route accepted or review-worthy SkillCards to `cross-paper-skill-synthesizer`.
+8. For requested cross-paper synthesis, pass each paper ID, its actual output directory, the path to `paper.md`, and the selected accepted or review-worthy card paths to `cross-paper-skill-synthesizer`. Keep the original paths and line references.
 
 ## Review Gates
 

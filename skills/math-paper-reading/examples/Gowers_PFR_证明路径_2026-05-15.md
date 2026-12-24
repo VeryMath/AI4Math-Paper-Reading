@@ -136,7 +136,7 @@ $$
 \mathbf{d}(X_1+\tilde X_2, X_2+\tilde X_1) + \mathbf{d}(X_1|X_1+\tilde X_2,\; X_2|X_2+\tilde X_1) + I_1 = 2k
 $$
 
-由反证假设（S1 和 F1 不满足递减），用 **Lemma cond-dist-fact** 和 **Lemma first-useful**（来自 Madiman/KV 不等式的熵界）控制条件距离项，得到 $I_1 \leq 2\eta k$。
+由反证假设（S1 和 F1 不满足递减），用 **Lemma first-useful** 控制条件距离项，得到 $I_1 \leq 2\eta k$。其中 first-useful 的证明使用了 **Lemma cond-dist-fact**。
 
 **Lemma cond-dist-fact**：
 $$
@@ -209,38 +209,17 @@ $$
 
 1. 取 $U_A$ 为 $A$ 上均匀分布，由 $|A+A|\leq K|A|$ 得 $\mathbf{d}(U_A,U_A) \leq \log K$
 2. 熵形式 PFR $\Rightarrow \exists H$ 使 $\mathbf{d}(U_A,U_H) \leq \frac{C'}{2}\log K$
-3. 由 Ruzsa 覆盖引理，$A$ 可被至多 $2K^{C'/2+1}\frac{|H|^{1/2}}{|A|^{1/2}}$ 个 $H$ 的陪集覆盖
-4. 结合 $|\;|H|-|A|\;| \leq \frac{C'}{2}\log K$ 的约束，总覆盖数 $\leq 2K^{C'+1}$
+3. 由 Ruzsa 覆盖引理，$A$ 可被至多 $K^{C'/2+1}\sqrt{|A|/|H|}$ 个 $H$ 的陪集覆盖。
+4. 由 $\bigl|\log |H|-\log |A|\bigr|\leq C'\log K$，若 $|H|\leq |A|$，覆盖数至多为 $K^{C'+1}$。若 $|H|>|A|$，选取子空间 $H'\subset H$ 满足 $|A|/2<|H'|\leq |A|$，每个 $H$ 的陪集可用至多 $2|H|/|A|$ 个 $H'$ 的陪集覆盖，总数至多为 $2K^{C'+1}$。见[原文附录 B](paper/pfr2-submit.tex#L1137-L1161)。
 5. $C' = 11$ 代入得 $C = 12$
 
 ---
 
-### 逻辑依赖全图
+### 已核对的证明依赖
 
-```
-paper:arxiv:2311.05762
-│
-├── Theorem 1 (pfr)          ← 组合形式 PFR，C=12
-│   └── Theorem pfr-entropy  ← 熵形式 PFR
-│       ├── Proposition de-prop ← 递减命题（主体工程）
-│       │   ├── Corollary cor-fibre ← 纤维引理推论（关键工具）
-│       │   │   └── Proposition projections-1 ← 纤维引理
-│       │   ├── Lemma cond-dist-fact ← 条件距离上界 [入度=3，核心枢纽]
-│       │   ├── Lemma first-useful ← Madiman/KV 熵不等式
-│       │   │   └── Lemma cond-dist-fact (用到)
-│       │   ├── Lemma second-useful ← 另一个熵不等式
-│       │   │   └── Lemma first-useful (用到)
-│       │   └── Lemma lem:abstract ← 终局抽象引理
-│       │       ├── Lemma lem-bsg (entropic BSG，来自 [tao-entropy])
-│       │       └── Lemma cond-dist-fact (用到)
-│       └── Lemma lem:100pc ← 零距离 → 子群
-│           └── [EXTERNAL: tao-entropy Thm 1.11(i)]
-│
-├── Corollary additive-stability  (f: F2^m → F2^n 的线性性逼近)
-├── Corollary partial-additivity   (partial linearity → 几乎线性)
-├── Corollary u3-inverse           (U^3 范数的逆定理)
-└── Theorem th13                   (整数群上的弱 PFR)
-```
+[局部依赖图](Gowers_PFR_全局依赖图_2026-05-15.md)包含 17 个节点和 18 条直接依赖边，方向从前置结果指向使用者。
+在这张图中，`cond-dist-fact` 的入度为 0，出度为 2。直接使用者是 `first-useful` 和 `lem:abstract`。
+`de-prop` 通过这些引理间接使用该结果。图中未记录的依赖仍需查阅原文。
 
 ---
 
