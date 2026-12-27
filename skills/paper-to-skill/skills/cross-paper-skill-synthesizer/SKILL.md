@@ -32,7 +32,7 @@ Accept any mix of:
 
 1. Load all SkillCandidates and SkillCards.
 2. If `human_feedback_state.json` exists, read `focus_updates`, `negative_preferences`, `skill_decisions`, and `next_step_directives` before clustering.
-3. Preserve source evidence from every paper. Do not drop line references.
+3. Preserve source evidence from every paper. Keep line references and [source map](../../method-transfer.md) record IDs for each route. Check the source digest before merging. Identical symbols in different proofs may denote different objects.
 4. Cluster candidates by proof pattern, intent, assumptions, inputs, outputs, and core steps.
 5. Deduplicate near-identical skills while keeping all source references.
 6. Generalize paper-specific notation into reusable method language.

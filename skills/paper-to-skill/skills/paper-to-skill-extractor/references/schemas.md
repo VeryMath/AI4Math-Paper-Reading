@@ -47,6 +47,10 @@ source:
   source_blocks: [string]
   start_line: integer
   end_line: integer
+source_records:
+  - index: string
+    id: string
+    locator: string
 description: string
 input: [string]
 output: [string]
@@ -101,3 +105,10 @@ quality:
 ```
 
 The fields above after `limitations` belong to **SkillCard**. SkillCandidate remains a short extraction record; copy any completed verification evidence into its associated card. Templates may use empty lists while work is pending. Completed records need concrete conditions, results, evidence paths, and limits. `independent_verification.status: passed` applies only to the recorded claims and scopes; a numerical check cannot establish an unrestricted theorem. Missing fields in older cards mean unverified, never passed.
+
+`source_records` links a card to the [shared source map](../../../method-transfer.md)
+for transfer or retrieval. Each entry names the index relative to the project
+directory, its record ID and the exact `source.locator` returned by the checker.
+Keep `source.paper_md` and the original one-based line interval. A merged card
+can link several records whose source spans cover different steps. Older cards
+without these links still require manual comparison with their cited text.

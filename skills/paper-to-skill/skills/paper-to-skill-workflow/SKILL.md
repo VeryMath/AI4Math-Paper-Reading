@@ -55,7 +55,7 @@ paper.md
 3. If the input is PDF, use `pdf-to-markdown-converter` to create `paper.md`, `mineru/`, and `conversion_report.json`.
 4. Treat the full `paper.md` as the source for line-referenced extraction evidence.
 5. If `human_feedback_state.json` exists, pass it through to the extraction step.
-6. Use `paper-to-skill-extractor` to produce `skill_candidates.json`, `skill_cards/*.yaml`, and `report.md`.
+6. Use `paper-to-skill-extractor` to produce `skill_candidates.json`, `skill_cards/*.yaml`, and `report.md`. For a transfer or a reusable theorem index, include the [shared source map](../../method-transfer.md) with the corresponding card IDs. Reuse an existing checked location for the same file revision and span.
 7. In the final response, report source checking, independent mathematics, reuse, and promotion separately. Missing verification fields in an older card mean unchecked; a high extraction score does not imply readiness.
 8. If the user asks to synthesize across papers, route accepted or review-worthy SkillCards to `cross-paper-skill-synthesizer`.
 
@@ -74,4 +74,5 @@ Before finishing, confirm:
 - The full `paper.md` exists.
 - `skill_candidates.json` is valid JSON.
 - Each accepted or review-worthy SkillCard has `source.paper_md`, `source.start_line`, and `source.end_line`.
+- When a shared map is present, its referenced records resolve to the original file revision. State which symbol mappings, ranges and failure conditions remain open.
 - `report.md` separates accepted, needs-review, and rejected candidates.

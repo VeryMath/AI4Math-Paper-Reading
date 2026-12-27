@@ -19,6 +19,9 @@ workflows.
 
 ## Packages
 
+- [research-primer](skills/research-primer/SKILL.md) for first definitions, hand checks and a reading path.
+- [result-comparison](skills/result-comparison/SKILL.md) for comparing quantifiers, constants and implication directions.
+
 - [theorem-retrieval](skills/theorem-retrieval/SKILL.md) for source-backed theorem lookup and applicability.
 - For method transfer to a new target use [paper-to-skill](skills/paper-to-skill/method-transfer.md).
 

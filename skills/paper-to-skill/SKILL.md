@@ -18,7 +18,7 @@ This repository is a Skill-first paper-to-skill workflow package for AI4Math aut
 
 ## Entry Point
 
-For mathematical-method-transfer use [the transfer worksheet](method-transfer.md) with the source card and target problem. Keep unproved conditions visible.
+For mathematical-method-transfer use [the transfer worksheet](method-transfer.md) with the source card and target problem. Keep unproved conditions visible. The [shared source map](examples/auto_research_trial/source-map.json) links each proof step to the original text. Reuse its record IDs in retrieval and transfer notes.
 
 Start user-facing paper-to-skill work from:
 

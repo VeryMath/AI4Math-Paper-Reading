@@ -8,7 +8,7 @@ dependencies, and turning papers into reusable AI4Math skills.
 [中文说明](README.zh-CN.md) · [Contributors](CONTRIBUTORS.md) · [Skill packages](#skill-packages) · [Installation](#installation) · [Quick start](#quick-start) · [Security model](#security-and-scope)
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
-![skills](https://img.shields.io/badge/skills-5-2ea44f)
+![skills](https://img.shields.io/badge/skills-7-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -19,6 +19,8 @@ dependencies, and turning papers into reusable AI4Math skills.
 </p>
 
 ## Changelog
+- **2026-12-27** — Check 17 indexed statements against their original TeX ranges and verify dependency directions.
+- **2026-12-27** — Add bilingual task discovery, individual preview versions, dependency-aware change reports and offline checks. See the [task catalog](scripts/skill-catalog.json) and [method versions](scripts/skill-version.json).
 - **2026-12-21** — Add source-based theorem retrieval and [method transfer](skills/paper-to-skill/method-transfer.md).
 
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
@@ -36,6 +38,8 @@ task.
 
 | Package | Use it for | Start here |
 | --- | --- | --- |
+| [research-primer](skills/research-primer/) | Start with prerequisites, examples and one checkable question | [Pointwise and uniform convergence](skills/research-primer/README.md) |
+| [result-comparison](skills/result-comparison/) | Compare theorem scopes and constants | [Time intervals](skills/result-comparison/README.md) |
 | [theorem-retrieval](skills/theorem-retrieval/) | Locate the original statement and check assumptions | [Conditional distance](skills/theorem-retrieval/README.md) |
 | [`paper-to-skill`](skills/paper-to-skill/) | Run the full paper-to-skill workflow: PDF preparation, paper triage, proof-pattern extraction, and cross-paper synthesis. | [`README`](skills/paper-to-skill/README.md) · [`SKILL`](skills/paper-to-skill/SKILL.md) |
 | [`math-paper-reading`](skills/math-paper-reading/) | Read papers deeply, extract theorem dependencies, build proof pathways, and manage local reference notes. | [`README`](skills/math-paper-reading/README.md) · [`SKILL`](skills/math-paper-reading/SKILL.md) · [`router`](skills/math-paper-reading/agent_router.md) |
@@ -52,6 +56,8 @@ Please install these AI4Math Skills for me.
 Repository: https://github.com/VeryMath/AI4Math-Paper-Reading.git
 Branch: main
 Skill paths:
+- skills/research-primer
+- skills/result-comparison
 - skills/theorem-retrieval
 - skills/paper-to-skill
 - skills/math-paper-reading
@@ -73,6 +79,8 @@ Manual fallback for Codex-style local discovery:
 git clone https://github.com/VeryMath/AI4Math-Paper-Reading.git
 cd AI4Math-Paper-Reading
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/research-primer" ~/.codex/skills/research-primer
+ln -s "$PWD/skills/result-comparison" ~/.codex/skills/result-comparison
 ln -s "$PWD/skills/theorem-retrieval" ~/.codex/skills/theorem-retrieval
 ln -s "$PWD/skills/paper-to-skill" ~/.codex/skills/paper-to-skill
 ln -s "$PWD/skills/math-paper-reading" ~/.codex/skills/math-paper-reading
@@ -137,6 +145,18 @@ small, source-attributed, and safe to redistribute.
 
 
 ## Skill Version Check Protocol
+
+Run `python3 scripts/check_skill_version.py --batch --offline` for a local inventory. Omit
+`--offline` to compare with the configured upstream once per repository. To compare two
+commits locally, use `python3 scripts/check_skill_version.py --report --base HEAD^1`.
+Catalog changes alone keep the selected method. Verify protocol, method and dependency
+changes separately. The [project version tool](https://github.com/VeryMath/AI4Math-MathTool)
+supports isolated trials, exact project selections and task-specific restoration. Preview
+entries require explicit selection. Each check lists its command. The trial record stores execution evidence.
+
+For Co-Math, run `co-math skill-source add --repo /path/to/this/checkout` in the research
+project and then `co-math suggest-skills --query "your research question"`. Direct use of a
+package remains independent of Co-Math.
 
 Codex, OpenCode, and other coding agents follow the version-check instructions in `SKILL.md` and run the shared checker on first use of a Skill in each research task. No Skillshare installation, agent plugin, or native hook configuration is required. This instruction-based protocol does not guarantee host-enforced invocation; report a version check only when the checker returns a result.
 

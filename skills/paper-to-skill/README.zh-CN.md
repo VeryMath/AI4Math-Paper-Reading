@@ -2,7 +2,13 @@
 
 [English](README.md) | 简体中文
 
-将论文方法用于新问题时，按[方法迁移示例](method-transfer.md)核查假设和常数。
+将论文方法用于新问题时，按[方法迁移示例](method-transfer.md)核查假设和常数。[共用原文索引](examples/auto_research_trial/source-map.json)记录符号对应、参数范围、直接依赖和失效条件。在完整仓库的本包目录使用 Python 3.10+ 查询。
+
+```bash
+python3 ../theorem-retrieval/scripts/retrieve.py --records unit-bound examples/auto_research_trial/source-map.json
+```
+
+原命题的终止时间为 1。程序返回证明位置及证明间接使用的 Proposition 2。原文匹配后，仍需另行判断能否推广到新的终止时间。
 
 `paper-to-skill` 帮助 coding agent 把论文转换成 reusable SkillCards、proof-pattern candidates、method maps 和 review reports。
 

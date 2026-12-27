@@ -1,7 +1,19 @@
 {
   "repository": "VeryMath/AI4Math-Paper-Reading",
   "ref": "main",
+  "schema_version": 2,
+  "packages": {
+    "skills/research-primer": {"id":"research-primer","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","change":"New prerequisite and boundary-case walkthrough.","checks":["python skills/research-primer/scripts/powers.py --n 4 --a 1/2 --epsilon 1/8"]},
+    "skills/result-comparison": {"id":"result-comparison","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","change":"New theorem comparison worksheet and interval checks.","checks":["python skills/result-comparison/scripts/endpoints.py --segment 4 1/5"]},
+    "skills/theorem-retrieval": {"id":"theorem-retrieval","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","change":"Record exact source references and obligations for transfer.","checks":["python -m unittest discover -s tests -p test_theorem_lookup.py","python -m unittest discover -s tests -p test_source_map.py"]},
+    "skills/graph-theory-paper-reading": {"id":"graph-theory-paper-reading","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register the paper reading entry.","checks":["python -m unittest discover -s tests -p test_course_skills.py"]},
+    "skills/after-ocr": {"id":"after-ocr","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register OCR review and source requirements.","checks":["python -m unittest discover -s tests -p test_course_skills.py"]},
+    "skills/math-paper-reading": {"id":"math-paper-reading","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Record the partial dependency example.","checks":["python -m unittest discover -s tests -p test_pfr_dependencies.py"]},
+    "skills/paper-to-skill": {"id":"paper-to-skill","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","change":"Keep source spans and failed transfer conditions.","checks":["python skills/paper-to-skill/examples/auto_research_trial/flow_stability_check.py"]}
+  },
   "skills": {
+    "skills/research-primer/SKILL.md": "skills/research-primer",
+    "skills/result-comparison/SKILL.md": "skills/result-comparison",
     "SKILL.md": ".",
     "skills/theorem-retrieval/SKILL.md": "skills/theorem-retrieval",
     "skills/after-ocr/SKILL.md": "skills/after-ocr",
@@ -19,6 +31,7 @@
     "skills/paper-to-skill/skills/seed-paper-profiler/SKILL.md": "skills/paper-to-skill"
   },
   "dependencies": {
+    "skills/paper-to-skill": ["skills/theorem-retrieval/scripts/retrieve.py"],
     "skills/theorem-retrieval": ["skills/math-paper-reading/examples"]
   },
   "readmes": [

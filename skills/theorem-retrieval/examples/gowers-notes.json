@@ -1,0 +1,41 @@
+{
+  "source_sha256": "3225570a5f30d51119ea5ecd94d13e973082aa2aa6bfc3381b3aa5e7caade286",
+  "records": {
+    "Lemma cond-dist-fact": {
+      "anchor": "\\label{cond-dist-fact}",
+      "symbol_map": {
+        "X,Y": "two variables U,V in the same abelian group",
+        "Z,W": "conditioning variables S,T paired with U,V respectively",
+        "dist": "entropic Ruzsa distance with independent copies of the pairs",
+        "I": "mutual information"
+      },
+      "parameter_ranges": [
+        "Conditional distance uses the product of the two conditioning marginals, as in cond-dist-def.",
+        "Both mutual information coefficients equal 1/2."
+      ],
+      "failure_conditions": [
+        "An arbitrary noncommutative group is outside the stated lemma.",
+        "Replacing the product weights by a correlated joint law changes the conditional distance."
+      ]
+    },
+    "Proposition de-prop": {
+      "anchor": "\\label{de-prop}",
+      "symbol_map": {
+        "G": "the vector space over the two-element field",
+        "X_1^0,X_2^0": "fixed reference variables",
+        "X_1,X_2": "current pair",
+        "X'_1,X'_2": "pair with strictly smaller tau",
+        "tau": "distance plus eta times the sum of the two distances to the fixed references"
+      },
+      "parameter_ranges": [
+        "G = F_2^n",
+        "eta = 1/9",
+        "dist(X_1,X_2) > 0"
+      ],
+      "failure_conditions": [
+        "Zero distance violates the strict premise.",
+        "Changing eta or moving the reference variables requires a new descent argument."
+      ]
+    }
+  }
+}
