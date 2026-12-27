@@ -19,6 +19,7 @@ dependencies, and turning papers into reusable AI4Math skills.
 </p>
 
 ## Changelog
+- **2026-12-27** — Check 17 indexed statements against their original TeX ranges and verify dependency directions.
 - **2026-12-27** — Add bilingual task discovery, individual preview versions, dependency-aware change reports and offline checks. See the [task catalog](scripts/skill-catalog.json) and [method versions](scripts/skill-version.json).
 - **2026-12-21** — Add source-based theorem retrieval and [method transfer](skills/paper-to-skill/method-transfer.md).
 

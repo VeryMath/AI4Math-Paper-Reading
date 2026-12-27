@@ -18,6 +18,7 @@
 </p>
 
 ## 更新记录
+- **2026-12-27** — 核对 17 条已收录命题与 TeX 原文的位置，检查依赖关系与引用方向。
 - **2026-12-27** — 增加双语任务检索、独立预览版本、依赖变化报告和离线检查，详见[任务目录](scripts/skill-catalog.json)和[方法版本](scripts/skill-version.json)。
 - **2026-12-21** — 新增定理检索和[方法迁移](skills/paper-to-skill/method-transfer.md)示例。
 
