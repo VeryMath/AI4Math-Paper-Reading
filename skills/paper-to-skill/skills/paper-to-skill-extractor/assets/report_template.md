@@ -20,6 +20,8 @@
 
 ## Mathematical Verification and Reuse
 
+Record the source map path, record IDs, original-to-target symbols, parameter ranges, direct and indirect dependencies and the first unsupported operation for each proposed transfer.
+
 | Skill | Dependencies checked | Independent result and scope | Reuse result | Failure boundary | Promotion and missing work |
 |---|---|---|---|---|---|
 

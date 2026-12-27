@@ -1,0 +1,148 @@
+{
+  "format": "verymath-source-map-v1",
+  "scope": "Selected proof dependencies for ode_flow_stability_to_wasserstein_error. No statistical rates, existence proof, discrete solver or complete dependency graph.",
+  "sources": {
+    "vES22INUKm": {
+      "file": "papers/vES22INUKm/paper.md",
+      "sha256": "5957c66554cb90ced3b095e836747413a1cd47d5cc6979cdb4532fd99c9602ae"
+    },
+    "uqQPyWFDhY": {
+      "file": "papers/uqQPyWFDhY/paper.md",
+      "sha256": "50d004187c19e69cd716c1beba48b26df9616e4ccbedb9427ac4acf3ee860d91"
+    }
+  },
+  "records": [
+    {
+      "id": "clipped-objective",
+      "label": "Velocity Field Approximation, equation (4)",
+      "source": "vES22INUKm",
+      "start_line": 100,
+      "end_line": 104,
+      "anchor": "clip the integral interval",
+      "source_context": "The training objective includes a factor 1/T. The propagation argument later uses an unnormalized integral.",
+      "symbol_map": {"T": "clipped terminal time", "1/T": "weight converting a time integral to an average"},
+      "parameter_ranges": ["0 < T ≤ 1 for the clipped interval", "The statistical bound in Proposition 5.1 also contains inverse powers of 1−T."],
+      "direct_dependencies": [],
+      "failure_conditions": ["A training objective averaged over time cannot be substituted for a time integral without changing the scale."]
+    },
+    {
+      "id": "coupling",
+      "label": "Proposition 5.1 proof, equation (19)",
+      "source": "vES22INUKm",
+      "start_line": 360,
+      "end_line": 369,
+      "anchor": "form a coupling",
+      "source_context": "The two flow maps use a common initial sample. Their joint endpoint law gives an upper bound on squared W2.",
+      "symbol_map": {"X_t": "exact trajectory X(t)", "X-hat_t": "approximate trajectory Y(t)", "R_t": "expected squared trajectory difference"},
+      "parameter_ranges": ["0 ≤ t ≤ T on the clipped time interval", "Endpoints have finite second moments for the target W2 comparison"],
+      "direct_dependencies": [],
+      "failure_conditions": ["The proposed pair must have the two required marginals. Independent starts generally invalidate R_0=0."]
+    },
+    {
+      "id": "velocity-gap",
+      "label": "Proposition 5.1 proof, equations (20) to (22)",
+      "source": "vES22INUKm",
+      "start_line": 375,
+      "end_line": 393,
+      "anchor": "Combining (20), (21) and (22)",
+      "source_context": "Evaluate the learned drift on the exact path, then bound the difference of its two evaluations by spatial Lipschitz control.",
+      "symbol_map": {"v*": "exact drift v", "v-hat": "approximate drift w", "gamma_1": "spatial Lipschitz constant for w"},
+      "parameter_ranges": ["gamma_1 ≥ 0", "Mismatch is measured under the exact time-t law"],
+      "direct_dependencies": ["coupling"],
+      "uncertain_dependencies": ["Theorem 3.1 supplies the network class. Its construction is outside this transfer."],
+      "failure_conditions": ["Error under an unrelated law does not control this integral.", "Differentiating R_t requires justification."]
+    },
+    {
+      "id": "gronwall",
+      "label": "Lemma C.6",
+      "source": "vES22INUKm",
+      "start_line": 1164,
+      "end_line": 1168,
+      "anchor": "Lemma C.6 (Gronwall's inequality)",
+      "source_context": "This version has a constant coefficient. Its exponential weight depends on the interval length.",
+      "symbol_map": {"f": "R", "alpha": "1 + 2 gamma_1", "g": "expected squared drift mismatch"},
+      "parameter_ranges": ["a < b", "alpha ≥ 0", "f' ≤ alpha f + g on [a,b]"],
+      "direct_dependencies": [],
+      "failure_conditions": ["A time-dependent coefficient needs a corresponding integral argument."]
+    },
+    {
+      "id": "flow-discrepancy",
+      "label": "Proposition 5.1 proof, Gronwall step",
+      "source": "vES22INUKm",
+      "start_line": 396,
+      "end_line": 402,
+      "anchor": "by Lemma C.6",
+      "source_context": "The source uses R_0=0 and bounds the exponential on a time interval of length at most one. Only the deterministic propagation step is being transferred.",
+      "symbol_map": {"R_T": "expected squared endpoint discrepancy", "pi_t": "law of X(t)", "T": "source terminal time"},
+      "parameter_ranges": ["0 < T < 1 in the clipped model", "R_0 = 0"],
+      "direct_dependencies": ["velocity-gap", "gronwall", "clipped-objective"],
+      "uncertain_dependencies": ["Theorem 4.4 is needed for the source sampling rate, which is excluded from this record."],
+      "failure_conditions": ["For T>1 the displayed exponential coefficient cannot be carried over by the same estimate."]
+    },
+    {
+      "id": "drift-error",
+      "label": "Assumption 1",
+      "source": "uqQPyWFDhY",
+      "start_line": 101,
+      "end_line": 101,
+      "anchor": "approximation error",
+      "source_context": "The training-error hypothesis uses an integral along the exact marginal laws.",
+      "symbol_map": {"v^X": "exact drift v", "v_theta": "approximate drift w", "epsilon": "upper bound on the time-integrated L2 norm"},
+      "parameter_ranges": ["0 ≤ t ≤ 1", "integral of expected squared drift mismatch ≤ epsilon²"],
+      "direct_dependencies": [],
+      "failure_conditions": ["Switching to an average over [0,T] changes the normalization."]
+    },
+    {
+      "id": "smooth-flows",
+      "label": "Assumptions 2 and 3",
+      "source": "uqQPyWFDhY",
+      "start_line": 103,
+      "end_line": 105,
+      "anchor": "Existence and uniqueness of smooth flows",
+      "source_context": "The source differentiates the flow maps. It also requires a differentiable approximate drift.",
+      "symbol_map": {"Z": "exact flow X", "Y": "approximate flow Y", "L_t": "spatial Lipschitz bound for the approximate drift"},
+      "parameter_ranges": ["0 ≤ s ≤ t ≤ 1", "L_t controls spatial differences for 0 < t < 1"],
+      "direct_dependencies": [],
+      "failure_conditions": ["A Lipschitz drift with a kink can violate differentiability even when solutions are unique."]
+    },
+    {
+      "id": "variation",
+      "label": "Proposition 2, Alekseev-Grobner",
+      "source": "uqQPyWFDhY",
+      "start_line": 127,
+      "end_line": 137,
+      "anchor": "Proposition 2 (Alekseev-Grobner)",
+      "source_context": "The generic proposition uses different letters from the application. The flow in the derivative is generated by the approximate drift in the application.",
+      "symbol_map": {"mu": "approximate velocity w", "X": "approximate flow map", "Y": "exact comparison trajectory"},
+      "parameter_ranges": ["0 ≤ t ≤ T", "continuous time dependence and continuous spatial derivatives of the generating field"],
+      "direct_dependencies": [],
+      "failure_conditions": ["Without flow differentiability the displayed Jacobian identity is unavailable."]
+    },
+    {
+      "id": "jacobian-proof",
+      "label": "Proof of Theorem 1, equation (4) to the endpoint inequality",
+      "source": "uqQPyWFDhY",
+      "start_line": 141,
+      "end_line": 171,
+      "anchor": "Applied to (4)",
+      "source_context": "The proof bounds a flow Jacobian, integrates the discrepancy, then squares the time integral on a unit interval.",
+      "symbol_map": {"K": "exp(integral of L_t)", "Z_s": "exact comparison path X(s)", "Y_1": "approximate endpoint"},
+      "parameter_ranges": ["0 ≤ s ≤ t ≤ 1", "finite integral of L_t for a finite bound"],
+      "direct_dependencies": ["smooth-flows", "variation", "drift-error"],
+      "failure_conditions": ["The time Cauchy-Schwarz step in line 168 requires a factor T after squaring on [0,T]."]
+    },
+    {
+      "id": "unit-bound",
+      "label": "Theorem 1, endpoint Wasserstein bound",
+      "source": "uqQPyWFDhY",
+      "start_line": 113,
+      "end_line": 117,
+      "anchor": "under Assumptions 1-3",
+      "source_context": "The statement concerns the endpoint at time 1. General terminal times require rescaling or a separate derivation.",
+      "symbol_map": {"pi_1": "law of the exact endpoint", "pi-hat_1": "law of the approximate endpoint", "epsilon": "bound on the integral L2 error"},
+      "parameter_ranges": ["T = 1", "probability measures on real d-dimensional space", "Assumptions 1 to 3"],
+      "direct_dependencies": ["drift-error", "smooth-flows", "jacobian-proof"],
+      "failure_conditions": ["X=0, Y=t/5, T=4 has distance 4/5 and integral L2 error 2/5. An unchanged unit coefficient fails."]
+    }
+  ]
+}

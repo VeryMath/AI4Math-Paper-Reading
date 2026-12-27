@@ -2,7 +2,13 @@
 
 Chinese guide: [README.zh-CN.md](README.zh-CN.md)
 
-For a new target problem, use [method transfer](method-transfer.md) to audit assumptions and constants.
+For a new target problem, use [method transfer](method-transfer.md) to audit assumptions and constants. The [shared source map](examples/auto_research_trial/source-map.json) records symbol changes, parameter ranges, immediate prerequisites and failure cases. Query it in a full checkout with Python 3.10+.
+
+```bash
+python3 ../theorem-retrieval/scripts/retrieve.py --records unit-bound examples/auto_research_trial/source-map.json
+```
+
+The source endpoint is at time 1. The output links the proof and its indirect use of Proposition 2. A matching excerpt leaves applicability to a new final time unchecked.
 
 `paper-to-skill` helps a coding agent turn papers into reusable SkillCards, proof-pattern candidates, method maps, and review reports.
 
